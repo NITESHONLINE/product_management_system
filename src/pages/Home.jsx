@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import AddProduct from '../components/AddProduct'
+import Product from './Product'
 
 const Home = () => {
 
-    const product = [
+    const initialProduct = [
         {
             title: "Mouse",
             price: 2500,
@@ -27,10 +28,26 @@ const Home = () => {
     ]
 
 
+    const [product, setProduct] = useState(initialProduct);
+
+
+    const dataFromLocalStorage = JSON.parse(localStorage.getItem("product"))
+
+    const addProduct = (singleProduct) => {
+
+        const updatedData = [singleProduct, ...product]
+        setProduct(updatedData)
+        console.log(updatedData)
+
+        localStorage.setItem("product", JSON.stringify(updatedData))
+
+
+    }
+
     return (
         <>
 
-        <AddProduct/>
+            <AddProduct addproduct={addProduct} />
 
             <section class="bg-white py-12 text-gray-700 sm:py-16 lg:py-20">
                 <div class="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
@@ -40,7 +57,8 @@ const Home = () => {
 
                     <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4 lg:mt-16">
 
-                        {product.map((data) => (
+                        {/* {product.map((data) => ( */}
+                        {dataFromLocalStorage?.map((data) => (
                             <article class="relative flex flex-col overflow-hidden rounded-lg border">
                                 <div class="aspect-square overflow-hidden">
                                     <img class="h-full w-full object-cover transition-all duration-300 group-hover:scale-125" src={data.image} alt="" />

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const AddProduct = () => {
+const AddProduct = (props) => {
 
     const [name, setName] = useState('');
     const [price, setPrice] = useState('');
@@ -8,15 +8,17 @@ const AddProduct = () => {
     const [image, setImage] = useState('');
     const [stock, setStock] = useState('');
 
-
+    
+    
     const handleSubmit = (e) => {
         e.preventDefault()
         let singleProduct = {name, price, description, image, stock}
 
-        console.log(singleProduct)
+        console.log("single product:",singleProduct)
+
+        props.addproduct(singleProduct)
 
     }
-
 
 
     return (
